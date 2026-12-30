@@ -24,7 +24,7 @@ class PushsaferTest extends TestCase
 
     public function setUp(): void
     {
-        $token = getenv('PushsaferToken');
+        $token = getenv('PUSHSAFER_TOKEN');
         if ($token) {
             $this->token = $token;
         } else {

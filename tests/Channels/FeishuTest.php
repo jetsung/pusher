@@ -24,8 +24,8 @@ class FeishuTest extends TestCase
 
     public function setUp(): void
     {
-        $token = getenv('FeishuToken');
-        $secret = getenv('FeishuSecret');
+        $token = getenv('FEISHU_TOKEN');
+        $secret = getenv('FEISHU_SECRET');
         if ($token) {
             $this->token = $token;
             $secret && $this->secret = $secret;

@@ -25,8 +25,8 @@ class DingtalkTest extends TestCase
 
     public function setUp(): void
     {
-        $token = getenv('DingtalkToken');
-        $secret = getenv('DingtalkSecret');
+        $token = getenv('DINGTALK_TOKEN');
+        $secret = getenv('DINGTALK_SECRET');
         if ($token) {
             $this->token = $token;
             $secret && $this->secret = $secret;

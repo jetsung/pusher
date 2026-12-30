@@ -23,7 +23,7 @@ class WeComTest extends TestCase
 
     public function setUp(): void
     {
-        $token = getenv('WeComToken');
+        $token = getenv('WECOM_TOKEN');
         if ($token) {
             $this->token = $token;
         } else {

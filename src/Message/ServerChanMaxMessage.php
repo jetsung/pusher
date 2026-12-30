@@ -13,10 +13,12 @@ namespace Pusher\Message;
 
 use Pusher\Message;
 
-class ServerChanMessage extends Message
+class ServerChanMaxMessage extends Message
 {
     private string $desp = '';  // 通知内容
     private string $title = ''; // 通知标题
+    private string $short = ''; // 通知摘要
+    private string $tags = '';  // 标签，多个用 | 分隔
 
     public function __construct(string $desp = '', string $title = '')
     {
@@ -48,12 +50,44 @@ class ServerChanMessage extends Message
         return $this->title;
     }
 
+    public function setShort(string $short): self
+    {
+        $this->short = $short;
+
+        return $this;
+    }
+
+    public function getShort(): string
+    {
+        return $this->short;
+    }
+
+    public function setTags(string $tags): self
+    {
+        $this->tags = $tags;
+
+        return $this;
+    }
+
+    public function getTags(): string
+    {
+        return $this->tags;
+    }
+
     public function generateParams(): self
     {
         $this->params = [
             'title' => $this->title,
             'desp' => $this->desp,
         ];
+
+        if ($this->short !== '') {
+            $this->params['short'] = $this->short;
+        }
+
+        if ($this->tags !== '') {
+            $this->params['tags'] = $this->tags;
+        }
 
         return $this;
     }

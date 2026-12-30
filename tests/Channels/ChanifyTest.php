@@ -24,14 +24,14 @@ class ChanifyTest extends TestCase
 
     public function setUp(): void
     {
-        $token = getenv('ChanifyToken');
+        $token = getenv('CHANIFY_TOKEN');
         if ($token) {
             $this->token = $token;
         } else {
             self::$PASS = true;
         }
 
-        $customURL = getenv('ChanifyCustomURL');
+        $customURL = getenv('CHANIFY_CUSTOM_URL');
         if ($customURL) {
             $this->customURL = $customURL;
         }

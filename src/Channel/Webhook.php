@@ -11,17 +11,12 @@
 
 namespace Pusher\Channel;
 
-class Webhook extends \Pusher\Channel
+use Pusher\Pusher;
+
+/**
+ * Webhook（POST JSON）
+ */
+class Webhook extends AbstractWebhook
 {
-    public function __construct(array $config = [])
-    {
-        parent::configureDefaults($config);
-    }
-
-    public function setReqURL(string $url): self
-    {
-        $this->request_url = $url;
-
-        return $this;
-    }
+    protected string $method = Pusher::METHOD_JSON;
 }

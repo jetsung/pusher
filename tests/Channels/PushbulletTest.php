@@ -23,7 +23,7 @@ class PushbulletTest extends TestCase
 
     public function setUp(): void
     {
-        $token = getenv('PushbulletToken');
+        $token = getenv('PUSHBULLET_TOKEN');
         if ($token) {
             $this->token = $token;
         } else {

@@ -18,6 +18,7 @@ class MailerMessage extends Message
     private string $subject = ''; // 主题
     private string $body = ''; // 内容
     private string $altBody = ''; // 非 HTML 邮件客户端的纯文本正文
+    private string $format = 'text'; // 内容格式：text / html
 
     public function __construct(string $body = '', string $subject = '', string $altBody = '')
     {
@@ -60,6 +61,18 @@ class MailerMessage extends Message
     public function getAltBody(): string
     {
         return $this->altBody;
+    }
+
+    public function setFormat(string $format): self
+    {
+        $this->format = strtolower($format) === 'html' ? 'html' : 'text';
+
+        return $this;
+    }
+
+    public function getFormat(): string
+    {
+        return $this->format;
     }
 
     public function generateParams(): self

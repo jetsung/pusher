@@ -15,6 +15,9 @@ use Pusher\Message;
 
 class WebhookMessage extends Message
 {
+    private string $title = '';   // 消息标题（占位符渲染源）
+    private string $message = ''; // 消息内容（占位符渲染源）
+
     public function __construct(array $data = [])
     {
         $this->params = $data;
@@ -30,6 +33,30 @@ class WebhookMessage extends Message
     public function getParams(): array
     {
         return $this->params;
+    }
+
+    public function setTitle(string $title): self
+    {
+        $this->title = $title;
+
+        return $this;
+    }
+
+    public function getTitle(): string
+    {
+        return $this->title;
+    }
+
+    public function setMessage(string $message): self
+    {
+        $this->message = $message;
+
+        return $this;
+    }
+
+    public function getMessage(): string
+    {
+        return $this->message;
     }
 
     public function generateParams(): self

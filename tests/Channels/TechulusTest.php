@@ -24,7 +24,7 @@ class TechulusTest extends TestCase
 
     public function setUp(): void
     {
-        $token = getenv('TechulusToken');
+        $token = getenv('TECHULUS_TOKEN');
         if ($token) {
             $this->token = $token;
         } else {
