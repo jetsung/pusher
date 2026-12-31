@@ -26,16 +26,18 @@ class TelegramTest extends TestCase
 
     public function setUp(): void
     {
-        $token = getenv('TelegramToken');
-        $chat_id = getenv('TelegramChatId');
+        $token = getenv('TELEGRAM_TOKEN');
+        $chat_id = getenv('TELEGRAM_CHAT_ID');
         if (!$token || !$chat_id) {
             self::$PASS = true;
+
+            return;
         }
 
         $this->token = $token;
         $this->chat_id = $chat_id;
 
-        $customURL = getenv('TelegramCustomURL');
+        $customURL = getenv('TELEGRAM_CUSTOM_URL');
         if ($customURL) {
             $this->customURL = $customURL;
         }

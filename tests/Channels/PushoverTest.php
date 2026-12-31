@@ -26,9 +26,9 @@ class PushoverTest extends TestCase
 
     public function setUp(): void
     {
-        $token = getenv('PushoverToken');
-        $user_key = getenv('PushoverUserKey');
-        $group_key = getenv('PushoverGroupKey');
+        $token = getenv('PUSHOVER_TOKEN');
+        $user_key = getenv('PUSHOVER_USER_KEY');
+        $group_key = getenv('PUSHOVER_GROUP_KEY');
         if ($token && ($user_key || $group_key)) {
             $this->token = $token;
             $this->user_key = $user_key;

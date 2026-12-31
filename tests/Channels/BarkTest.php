@@ -24,14 +24,14 @@ class BarkTest extends TestCase
 
     public function setUp(): void
     {
-        $token = getenv("BarkToken");
+        $token = getenv('BARK_TOKEN');
         if ($token) {
             $this->token = $token;
         } else {
             self::$PASS = true;
         }
 
-        $customURL = getenv('BarkCustomURL');
+        $customURL = getenv('BARK_CUSTOM_URL');
         if ($customURL) {
             $this->customURL = $customURL;
         }

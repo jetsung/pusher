@@ -23,7 +23,7 @@ class PushBackTest extends TestCase
 
     public function setUp(): void
     {
-        $token = getenv('PushBackToken');
+        $token = getenv('PUSHBACK_TOKEN');
         if ($token) {
             $this->token = $token;
         } else {

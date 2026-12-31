@@ -23,7 +23,7 @@ class ShowdocTest extends TestCase
 
     public function setUp(): void
     {
-        $token = getenv('ShowdocToken');
+        $token = getenv('SHOWDOC_TOKEN');
         if ($token) {
             $this->token = $token;
         } else {

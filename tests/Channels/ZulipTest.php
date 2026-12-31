@@ -26,9 +26,9 @@ class ZulipTest extends TestCase
 
     public function setUp(): void
     {
-        $email = getenv('ZulipEmail');
-        $api_key = getenv('ZulipApiKey');
-        $customURL = getenv('ZulipCustomURL');
+        $email = getenv('ZULIP_EMAIL');
+        $api_key = getenv('ZULIP_API_KEY');
+        $customURL = getenv('ZULIP_CUSTOM_URL');
         if ($customURL && $email && $api_key) {
             $this->email = $email;
             $this->api_key = $api_key;

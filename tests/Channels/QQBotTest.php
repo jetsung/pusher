@@ -26,12 +26,14 @@ class QQBotTest extends TestCase
 
     public function setUp(): void
     {
-        $token = getenv('QQBotToken');
-        $app_id = getenv('QQBotAppId');
-        $channel_id = getenv('QQBotChannelId');
+        $token = getenv('QQBOT_TOKEN');
+        $app_id = getenv('QQBOT_APP_ID');
+        $channel_id = getenv('QQBOT_CHANNEL_ID');
 
         if (!$token || !$app_id || !$channel_id) {
             self::$PASS = true;
+
+            return;
         }
 
         $this->token = $token;

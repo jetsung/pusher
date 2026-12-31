@@ -24,8 +24,8 @@ class XizhiTest extends TestCase
 
     public function setUp(): void
     {
-        $token = getenv('XizhiToken');
-        $token_channel = getenv('XizhiChannelToken');
+        $token = getenv('XIZHI_TOKEN');
+        $token_channel = getenv('XIZHI_CHANNEL_TOKEN');
         if ($token && $token_channel) {
             $this->token = $token;
             $this->token_channel = $token_channel;

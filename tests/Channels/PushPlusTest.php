@@ -23,7 +23,7 @@ class PushPlusTest extends TestCase
 
     public function setUp(): void
     {
-        $token = getenv('PushPlusToken');
+        $token = getenv('PUSHPLUS_TOKEN');
         if ($token) {
             $this->token = $token;
         } else {

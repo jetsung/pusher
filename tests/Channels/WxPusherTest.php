@@ -23,7 +23,7 @@ class WxPusherTest extends TestCase
 
     public function setUp(): void
     {
-        $token = getenv('WxPusherToken');
+        $token = getenv('WXPUSHER_TOKEN');
         if ($token) {
             $this->token = $token;
         } else {
