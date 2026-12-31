@@ -1,13 +1,14 @@
 {
     "name": "jetsung/pusher",
-    "description": "A message push extension.",
+    "description": "A multi-platform message push extension for PHP.",
     "keywords": [
         "pusher",
-        "push message"
+        "push message",
+        "pushme"
     ],
-    "homepage": "https://github.com/idevsig/pusher",
+    "homepage": "https://github.com/jetsung/pusher",
     "require": {
-        "php": "^8.2 || ^8.3 || ^8.4",
+        "php": "^8.2 || ^8.3 || ^8.4 || ^8.5 || ^8.6",
         "guzzlehttp/guzzle": "^7.9.2",
         "phpmailer/phpmailer": "^7.0.1",
         "textalk/websocket": "^1.5"

@@ -1,6 +1,6 @@
-# pusher
+# Pusher
 
-APP 推送通知
+消息推送通知
 
 ## 支持平台
 
@@ -31,31 +31,9 @@ APP 推送通知
 | ✔        | **Pushbullet** | [https://www.pushbullet.com/](https://docs.pushbullet.com/#create-push)                 | -    | [cases](tests/Channels/PushbulletTest.php) | 不支持 `iOS`。小米手机无法正常接收，但 Chrome 插件可用，长时间不登录账号，功能会失效。 |
 | ✔        | **Zulip Chat** | [https://zulip.com/](https://zulip.com/api/send-message)                                | -    | [cases](tests/Channels/ZulipTest.php)      | **可[自建](https://zulip.readthedocs.io/en/stable/production/install.html)**           |
 
-## 检测状态
-
-> 基于 2026-12-30 使用 `.env` 真实凭据的全量推送测试（113 用例）。
-
--   **检测通过**: Bark（标准推送）、电子邮件（HTML 邮件）、Webhook（POST JSON / GET）
--   **检测不通过**（凭据或配置问题，更新 `.env` 后可重测）:
-    -   Chanify、Pushbullet、Zulip — 401 凭据无效
-    -   飞书群机器人 — Token 或签名无效
-    -   PushPlus — 账户未实名认证
-    -   PushBack — 服务端拒绝
-    -   Bark 自定义 URL — 配置的地址无法解析（标准推送正常）
-    -   电子邮件（大网页 HTML）— 疑似 SMTP 服务器对大邮件限制
--   **平台适配问题**:
-    -   QQ 频道机器人 — 平台已禁用固定 Token 鉴权，渠道需适配 AccessToken
--   **未检测**（未配置凭据，测试跳过）:
-    -   钉钉群机器人、Pushover、Pushsafer、Showdoc、Techulus、WxPusher、息知、企业微信群机器人
-    -   Telegram — 未填 `TELEGRAM_CHAT_ID`
-    -   Server酱 Max — 仅单元测试覆盖，未真实推送
-
-**TODO:**
->
-
 ## 环境
 
--   **PHP**: `"^8.2"`
+-   **PHP**: `"^8.2 || ^8.3 || ^8.4 || ^8.5 || ^8.6"`
 
 ## 使用
 
@@ -66,9 +44,7 @@ APP 推送通知
 composer require jetsung/pusher:dev-main
 ```
 
-## 仓库镜像
+## Mirrors
 
-- https://git.jetsung.com/idev/pusher
-- https://framagit.org/idev/pusher
-- https://gitcode.com/idev/pusher
-- https://github.com/idevsig/pusher
+[MyCode](https://git.jetsung.com/jetsung/pusher) ● [AtomGit](https://atomgit.com/jetsung/pusher) ● [GitHub](https://github.com/jetsung/pusher)
+
