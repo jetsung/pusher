@@ -16,12 +16,12 @@ use Pusher\Message;
 class PushMeMessage extends Message
 {
     private const DEFAULT_TITLE = '新消息';
-    private const DEFAULT_TYPE  = 'text';
+    private const DEFAULT_TYPE = 'text';
 
-    private string $title   = self::DEFAULT_TITLE; // 通知标题，未设置时使用默认标题
+    private string $title = self::DEFAULT_TITLE; // 通知标题，未设置时使用默认标题
     private string $content = '';                  // 通知内容
-    private string $type    = self::DEFAULT_TYPE;  // 消息类型：text / markdown / html / url
-    private string $date    = '';                  // 消息时间：YYYY-mm-dd HH:ii:ss（可选）
+    private string $type = self::DEFAULT_TYPE;  // 消息类型：text / markdown / html / url
+    private string $date = '';                  // 消息时间：YYYY-mm-dd HH:ii:ss（可选）
 
     public function __construct(string $content = '', string $title = '', string $type = '')
     {
@@ -81,9 +81,9 @@ class PushMeMessage extends Message
     public function generateParams(): self
     {
         $this->params = [
-            'title'   => $this->title,
+            'title' => $this->title,
             'content' => $this->content,
-            'type'    => $this->type,
+            'type' => $this->type,
         ];
 
         // date 仅在设置时携带

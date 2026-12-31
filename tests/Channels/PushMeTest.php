@@ -75,7 +75,7 @@ class PushMeTest extends TestCase
         $stack = HandlerStack::create($mock);
         $stack->push(Middleware::mapRequest(function (Request $request) {
             $this->requests[] = [
-                'uri'  => (string) $request->getUri(),
+                'uri' => (string) $request->getUri(),
                 'body' => (string) $request->getBody(),
             ];
 
